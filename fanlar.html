@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -22,5 +23,90 @@ button{background:#7044d5;color:white;border:0;padding:15px 30px;border-radius:1
 <p>Qiziqarli testlarni ishlashni boshlaymiz.</p>
 <button onclick="alert('PINTESTga xush kelibsiz!')">Boshlash</button>
 </div>
+</body>
+</html>
+Use code with caution.
+html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINTEST - Fanlar</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f3ff;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #5145cd; }
+p { color: #555; }
+.fanlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  max-width: 750px;
+  margin: 25px auto;
+}
+button {
+  background: white;
+  border: 2px solid #dedaff;
+  border-radius: 14px;
+  padding: 18px 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover {
+  background: #e7e4ff;
+}
+#sinflar { margin: 25px auto; }
+.sinflar button {
+  margin: 6px;
+  padding: 12px 18px;
+  background: #5145cd;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>🎓 PINTEST</h1>
+<p>O'zingizga kerakli fanni tanlang</p>
+
+<div class="fanlar">
+  <button onclick="tanla('Matematika')">➗ Matematika</button>
+  <button onclick="tanla('Ona tili')">📖 Ona tili</button>
+  <button onclick="tanla('Adabiyot')">📚 Adabiyot</button>
+  <button onclick="tanla('Ingliz tili')">🇬🇧 Ingliz tili</button>
+  <button onclick="tanla('Rus tili')">🇷🇺 Rus tili</button>
+  <button onclick="tanla('Tarix')">🏛️ Tarix</button>
+  <button onclick="tanla('Geografiya')">🌍 Geografiya</button>
+  <button onclick="tanla('Biologiya')">🌿 Biologiya</button>
+  <button onclick="tanla('Kimyo')">🧪 Kimyo</button>
+  <button onclick="tanla('Fizika')">⚡ Fizika</button>
+  <button onclick="tanla('Informatika')">💻 Informatika</button>
+  <button onclick="tanla('Musiqa')">🎵 Musiqa</button>
+</div>
+
+<div id="sinflar"></div>
+
+<script>
+function tanla(fan) {
+  let joy = document.getElementById("sinflar");
+  joy.innerHTML = "<h2>" + fan + " - sinfni tanlang</h2><div class='sinflar'></div>";
+  let quti = joy.querySelector(".sinflar");
+
+  for (let i = 1; i <= 11; i++) {
+    let tugma = document.createElement("button");
+    tugma.textContent = i + "-sinf";
+    tugma.onclick = function() {
+      alert(fan + ", " + i + "-sinf tanlandi!");
+    };
+    quti.appendChild(tugma);
+  }
+}
+</script>
+
 </body>
 </html>
